@@ -1,21 +1,5 @@
-% Copy the exact original-cover spelling and order into these two fields.
-\newcommand{\FirstAuthor}{}
-\newcommand{\SecondAuthor}{}
+\newcommand{\FirstAuthor}{אסתר גדליה}
+\newcommand{\SecondAuthor}{רוני כהן}
 
-\newcommand{\CoverAuthors}{%
-  \ifx\FirstAuthor\empty
-    שמות המחברות [לאימות מול השער הקיים ב־\textenglish{Overleaf}]%
-  \else
-    \ifx\SecondAuthor\empty
-      שמות המחברות [לאימות מול השער הקיים ב־\textenglish{Overleaf}]%
-    \else
-      \FirstAuthor{} · \SecondAuthor
-    \fi
-  \fi
-}
-\ifx\FirstAuthor\empty\else
-  \ifx\SecondAuthor\empty\else
-    \hypersetup{pdfauthor={\FirstAuthor, \SecondAuthor}}%
-  \fi
-\fi
-
+\newcommand{\CoverAuthors}{\FirstAuthor{} · \SecondAuthor}
+\hypersetup{pdfauthor={\FirstAuthor, \SecondAuthor}}
