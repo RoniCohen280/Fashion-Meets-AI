@@ -32,3 +32,7 @@ flowchart LR
     S --> I["Integration drafts and release evidence"]
     I --> R["User review before Git or release changes"]
 ```
+
+## Academic review
+
+[Claim-to-evidence matrix](CLAIM_TO_EVIDENCE.md) · [Bibliography audit](BIBLIOGRAPHY_CHECK.md) · [Hebrew editorial proposals](EDITORIAL_PROPOSALS.md)
