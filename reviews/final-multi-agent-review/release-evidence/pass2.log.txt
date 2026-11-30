@@ -1,0 +1,2 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex)
+Output written on main.pdf (20 pages).

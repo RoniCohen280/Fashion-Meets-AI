@@ -1,0 +1,5 @@
+All bibliography and image-credit URLs match the source.
+All 20 pages match the comparison PDF at 72 dpi, with identical text and destinations.
+20 A4 pages; correct folios; Hebrew in Heebo; cover and metadata authors.
+8 contents destinations; 35 distinct bibliography links.
+SHA-256 bdaee6edfaf525e84e590b1f2d132aa43c9e3245c937d300a5e48c34fad312c2

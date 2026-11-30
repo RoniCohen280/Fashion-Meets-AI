@@ -21,5 +21,5 @@ This matrix uses the project [PRD](PRD.md), its record of the assignment, and th
 ## Submission items awaiting confirmation
 
 - A build of this revision on the hosted Overleaf service is pending. The [build report](BUILD_VERIFICATION.md) records the local XeLaTeX evidence.
-- GitHub publication awaits the project owner’s approval.
+- The Assignment 02 PDF and LaTeX source are published on GitHub in [commit `19c2e0f`](https://github.com/RoniCohen280/Fashion-Meets-AI/commit/19c2e0f05aa7c2269f24f49c494743913c277247). Submission to the course remains unverified.
 - The PRD does not establish a submission deadline, a prescribed format for agent evidence, or a tool list beyond the stated LaTeX and Python requirements. Confirm these details against any official instructions distributed outside this workspace.
