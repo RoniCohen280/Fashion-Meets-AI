@@ -80,7 +80,22 @@ xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
 
-The second pass resolves references. The local result is `latex-v5/main.pdf`. On Overleaf, upload the contents of `latex-v5/`, select **XeLaTeX**, and use `main.tex` as the main file. The bundled chart lets the PDF build without Python or shell escape.
+The second pass resolves references. The local result is `latex-v5/main.pdf`.
+
+**Package and compile on Overleaf.** From the repository root, archive the committed LaTeX tree into a new temporary directory. The archive places `main.tex` at its root and includes the bundled chart, fonts, and images.
+
+```sh
+package_dir=$(mktemp -d)
+git archive --format=zip --output="$package_dir/Assignment-02-Overleaf.zip" HEAD:latex-v5
+unzip -t "$package_dir/Assignment-02-Overleaf.zip"
+printf '%s\n' "$package_dir/Assignment-02-Overleaf.zip"
+```
+
+1. In Overleaf, select **New Project → Upload Project** and choose the ZIP.
+2. In **Settings → Compiler**, choose **XeLaTeX** and set the **Main document** to `main.tex`. Keep the source directories at the same level as `main.tex`. Python and shell escape are unnecessary for compilation.
+3. Recompile, check the log, and download the resulting PDF. From the repository root, run the PDF checker shown below with `--compare` pointing to that download. Keep the published PDF as the comparison baseline.
+
+See [Overleaf’s upload instructions](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project) and [compiler settings](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler).
 
 **Regenerate the chart.** From the repository root:
 
@@ -106,7 +121,7 @@ python scripts/check_assignment_pdf.py Fashion-Meets-AI-Assignment-02.pdf --sour
 - [x] **Documented agent work and review** with actual assignments, outcomes, and corrections.
 - [ ] **External confirmation.** The exact release has not been verified on hosted Overleaf. Course instructions outside the workspace were unavailable.
 
-[Full compliance matrix](REQUIREMENTS_COMPLIANCE.md) · [Build verification and hashes](BUILD_VERIFICATION.md)
+[Full compliance matrix](REQUIREMENTS_COMPLIANCE.md) · [Build verification and hashes](BUILD_VERIFICATION.md) · [Final QA report](FINAL_QA_REPORT.md)
 
 ## Repository guide
 
