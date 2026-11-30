@@ -1,18 +1,12 @@
 # Fashion Meets AI · Assignment 02
 
-## Import to Overleaf
+## Build and verify locally
 
-1. Select **New Project → Upload Project** and choose **Fashion-Meets-AI-Assignment-02-Overleaf.zip**. Alternatively, upload the contents of this directory to an empty project.
-2. Set the compiler to **XeLaTeX** and the main document to **main.tex** at the ZIP root.
-3. Compile and check the hosted PDF and full log. Confirm 20 A4 pages, the cover and author metadata (אסתר גדליה ורוני כהן), the eight contents links, and the Hebrew reading order. Record the hosted TeX Live version.
+Follow the [local build and chart regeneration instructions](../README.md#reproduce-the-project). The entry point is `main.tex`. Run XeLaTeX twice from the source directory to resolve folio and citation destinations. The source uses the bundled chart, fonts and images and can compile without Python or shell escape. Python regenerates the chart and verifies the resulting PDF.
 
-The import ZIP includes the licensed fonts, images, pre-rendered GeoStyle chart, and editable folio sources. Building on Overleaf does not require Python or shell escape.
+## Optional hosted build
 
-## Build locally
-
-From this directory run `xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex` twice. The first pass places citation and folio destinations. The second resolves references. The source validates each declared folio number and reports overflow.
-
-To regenerate the GeoStyle chart independently from the CSV, run `python -m pip install -r figures/v4-chart/requirements.txt` and then `python figures/v4-chart/geostyle_mae.py`. The historical chart directory name identifies the same unchanged, reusable data artifact. Folio 10 prints the four published values in Hebrew and distinguishes the illustrative worked MAE example.
+Upload a ZIP of this directory’s contents with `main.tex` at its root, select XeLaTeX, and compare the downloaded PDF with the local release using the same checker. Hosted compilation of this candidate has not been verified.
 
 ## Source map
 

@@ -65,61 +65,39 @@ Generative AI supported editorial, layout, and verification work. Four original 
 
 ## Reproduce the project
 
-| Technology | Role |
-| --- | --- |
-| **LaTeX and XeLaTeX** | Typeset the A4 issue, its formula, tables, and clickable references. |
-| **Polyglossia and Fontspec** | Handle Hebrew RTL and English runs, using the bundled Heebo and Bodoni Moda families. TeX Gyre Heros and Latin Modern Math come from the TeX distribution. |
-| **TikZ** | Draws the vector process diagrams. |
-| **Python and Matplotlib** | Generate the forecasting chart from an included CSV. PyMuPDF is used separately for release checks and previews. |
+Use a complete local TeX Live installation with XeLaTeX, or MacTeX on macOS. The candidate was verified with TeX Live 2026. A minimal TeX installation also needs the LaTeX packages used in `latex-v5/style/magazine.tex`, including Fontspec, Polyglossia, bidi, zref, Unicode Math, TikZ and Hyperref, plus the TeX Gyre Heros and Latin Modern Math fonts. Heebo and Bodoni Moda are bundled. Python 3.11 or later is needed for chart regeneration, comparison and previews.
 
-**Build the PDF.** With a full TeX Live or MiKTeX installation, run from the repository root:
+Run the following in a POSIX shell from the repository root. This builds in a new temporary directory and leaves the checked-in sources and PDF intact.
 
 ```sh
-cd latex-v5
-xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
-xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+build_dir=$(mktemp -d)
+cp -R latex-v5 "$build_dir/source"
+python3 -m venv "$build_dir/venv"
+python="$build_dir/venv/bin/python"
+"$python" -m pip install -r latex-v5/figures/v4-chart/requirements.txt -r scripts/requirements.txt
+"$python" "$build_dir/source/figures/v4-chart/geostyle_mae.py"
+(
+  cd "$build_dir/source" &&
+  xelatex -recorder -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex > "$build_dir/pass1.log" &&
+  xelatex -recorder -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex > "$build_dir/pass2.log"
+)
+"$python" scripts/check_assignment_pdf.py Fashion-Meets-AI-Assignment-02.pdf \
+  --source latex-v5 --compare "$build_dir/source/main.pdf" --render "$build_dir/previews"
 ```
 
-The second pass resolves references. The local result is `latex-v5/main.pdf`.
+The chart script reads the bundled CSV and writes the PDF and PNG beside it. The second XeLaTeX pass resolves references. Check `pass2.log` for warnings, missing glyphs and box diagnostics. The checker compares 20 pages at 72 dpi, extracted text, and link destinations, then writes page previews and a contact sheet. The rebuilt PDF is at `$build_dir/source/main.pdf`. PDF byte hashes can differ across builds even when all page checks pass.
 
-**Package and compile on Overleaf.** From the repository root, archive the committed LaTeX tree into a new temporary directory. The archive places `main.tex` at its root and includes the bundled chart, fonts, and images.
-
-```sh
-package_dir=$(mktemp -d)
-git archive --format=zip --output="$package_dir/Assignment-02-Overleaf.zip" HEAD:latex-v5
-unzip -t "$package_dir/Assignment-02-Overleaf.zip"
-printf '%s\n' "$package_dir/Assignment-02-Overleaf.zip"
-```
-
-1. In Overleaf, select **New Project → Upload Project** and choose the ZIP.
-2. In **Settings → Compiler**, choose **XeLaTeX** and set the **Main document** to `main.tex`. Keep the source directories at the same level as `main.tex`. Python and shell escape are unnecessary for compilation.
-3. Recompile, check the log, and download the resulting PDF. From the repository root, run the PDF checker shown below with `--compare` pointing to that download. Keep the published PDF as the comparison baseline.
-
-See [Overleaf’s upload instructions](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project) and [compiler settings](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler).
-
-**Regenerate the chart.** From the repository root:
-
-```sh
-python -m pip install -r latex-v5/figures/v4-chart/requirements.txt
-python latex-v5/figures/v4-chart/geostyle_mae.py
-```
-
-The script reads four proportions, converts them to percentage points, and writes PDF and PNG outputs beside the CSV. To check a local rebuild against the published issue:
-
-```sh
-python -m pip install -r scripts/requirements.txt
-python scripts/check_assignment_pdf.py Fashion-Meets-AI-Assignment-02.pdf --source latex-v5 --compare latex-v5/main.pdf
-```
+For a XeLaTeX-only build, copy the source and run the two XeLaTeX commands using the bundled chart. An optional hosted workflow is documented separately. [Overleaf handoff for the earlier published baseline](reviews/final-multi-agent-review/OVERLEAF_HANDOFF.md)
 
 ## Assignment checks
 
 - [x] **20 A4 pages** with Hebrew RTL, byline, and eight verified contents destinations.
 - [x] **Python chart and explained MAE formula** on folio 10.
 - [x] **Comparison table and feedback diagram** on folio 17.
-- [x] **Six credited images**, AI disclosures, and 35 bibliography and credit URLs matched to the PDF annotations.
-- [x] **Reproducible release.** Fresh local XeLaTeX builds matched all 20 published pages pixel for pixel at 72 dpi, with matching text and link destinations. The chart regenerated byte for byte.
+- [x] **Six credited images**, AI disclosures, and 34 distinct bibliography and credit URLs matched to the PDF annotations.
+- [x] **Reproducible release.** A local rebuild using a freshly generated Python chart matched all 20 candidate pages at 72 dpi, with matching text and link destinations.
 - [x] **Documented agent work and review** with actual assignments, outcomes, and corrections.
-- [ ] **External confirmation.** The exact release has not been verified on hosted Overleaf. Course instructions outside the workspace were unavailable.
+- [ ] **External confirmation.** Hosted Overleaf compilation and course submission are unverified. The local build is independently reproducible.
 
 [Full compliance matrix](REQUIREMENTS_COMPLIANCE.md) · [Build verification and hashes](BUILD_VERIFICATION.md) · [Final QA report](FINAL_QA_REPORT.md) · [Final multi-agent review](reviews/final-multi-agent-review/README.md)
 

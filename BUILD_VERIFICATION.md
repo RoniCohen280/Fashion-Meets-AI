@@ -1,10 +1,12 @@
 # Assignment 02 build verification
 
+This record covers the original release at `19c2e0f`. The revised candidate’s results are in [FINAL_QA_REPORT.md](FINAL_QA_REPORT.md).
+
 ## Exact release
 
 | File | SHA-256 |
 | --- | --- |
-| [Fashion-Meets-AI-Assignment-02.pdf](Fashion-Meets-AI-Assignment-02.pdf) | `bdaee6edfaf525e84e590b1f2d132aa43c9e3245c937d300a5e48c34fad312c2` |
+| [Fashion-Meets-AI-Assignment-02.pdf](https://github.com/RoniCohen280/Fashion-Meets-AI/blob/19c2e0f/Fashion-Meets-AI-Assignment-02.pdf) | `bdaee6edfaf525e84e590b1f2d132aa43c9e3245c937d300a5e48c34fad312c2` |
 | Fashion-Meets-AI-Assignment-02-Overleaf.zip | `b618212e8155bd0b15c2beb21cbd0cab2f9ec2b75c63cf2718f1bf12806502c3` |
 
 ## Checks performed

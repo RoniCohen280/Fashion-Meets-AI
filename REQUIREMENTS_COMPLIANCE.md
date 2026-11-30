@@ -16,10 +16,10 @@ This matrix uses the project [PRD](PRD.md), its record of the assignment, and th
 | Images, rights and AI labels | 1, 4, 11, 12, 16, 18, 20 | [Assets](latex-v5/assets/), [image register](latex-v5/BUILD_REPORT.md) |
 | Conclusion, complete bibliography and credits | 19–20 | [Conclusion](latex-v5/pages/folio-19.tex), [bibliography](latex-v5/pages/folio-20.tex), [source register](content/V5_SOURCES.md) |
 | Multiple agents actually used, plus prompts and workflow | Repository | [Agent activity](AI_AGENT_EVIDENCE.md), [prompts](prompts/), [development log](DEVELOPMENT_LOG.md) |
-| Source, documentation, and PDF generated from submitted source | Repository | [README](README.md), [local verification](BUILD_VERIFICATION.md) |
+| Source, documentation, and PDF generated from submitted source | Repository | [README](README.md), [local verification](FINAL_QA_REPORT.md) |
 
 ## Submission items awaiting confirmation
 
-- A build of this revision on the hosted Overleaf service is pending. The [build report](BUILD_VERIFICATION.md) records the local XeLaTeX evidence.
-- The Assignment 02 PDF and LaTeX source are published on GitHub in [commit `19c2e0f`](https://github.com/RoniCohen280/Fashion-Meets-AI/commit/19c2e0f05aa7c2269f24f49c494743913c277247). Submission to the course remains unverified.
+- Local XeLaTeX and Python reproducibility passed for the candidate. Hosted Overleaf is optional for reproduction and remains unverified. [Candidate QA](FINAL_QA_REPORT.md)
+- The earlier Assignment 02 PDF and LaTeX source were published on GitHub in [commit `19c2e0f`](https://github.com/RoniCohen280/Fashion-Meets-AI/commit/19c2e0f05aa7c2269f24f49c494743913c277247). The revised candidate awaits approval. Course submission remains unverified.
 - The PRD does not establish a submission deadline, a prescribed format for agent evidence, or a tool list beyond the stated LaTeX and Python requirements. Confirm these details against any official instructions distributed outside this workspace.
