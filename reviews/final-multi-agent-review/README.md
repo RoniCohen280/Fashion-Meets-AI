@@ -36,3 +36,7 @@ flowchart LR
 ## Academic review
 
 [Claim-to-evidence matrix](CLAIM_TO_EVIDENCE.md) · [Bibliography audit](BIBLIOGRAPHY_CHECK.md) · [Hebrew editorial proposals](EDITORIAL_PROPOSALS.md)
+
+## Release verification
+
+[Overleaf handoff](OVERLEAF_HANDOFF.md) · [Local build evidence](release-evidence/README.md) · [Final QA report](../../FINAL_QA_REPORT.md) · [Integration record](INTEGRATION_RECORD.md)

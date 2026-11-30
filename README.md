@@ -121,7 +121,7 @@ python scripts/check_assignment_pdf.py Fashion-Meets-AI-Assignment-02.pdf --sour
 - [x] **Documented agent work and review** with actual assignments, outcomes, and corrections.
 - [ ] **External confirmation.** The exact release has not been verified on hosted Overleaf. Course instructions outside the workspace were unavailable.
 
-[Full compliance matrix](REQUIREMENTS_COMPLIANCE.md) · [Build verification and hashes](BUILD_VERIFICATION.md) · [Final QA report](FINAL_QA_REPORT.md)
+[Full compliance matrix](REQUIREMENTS_COMPLIANCE.md) · [Build verification and hashes](BUILD_VERIFICATION.md) · [Final QA report](FINAL_QA_REPORT.md) · [Final multi-agent review](reviews/final-multi-agent-review/README.md)
 
 ## Repository guide
 
